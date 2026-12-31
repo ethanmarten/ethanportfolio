@@ -1162,6 +1162,11 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* The server sends these words blurred, before the setting is known */
+  .about-text span {
+    opacity: 1 !important;
+    filter: none !important;
+  }
   html {
     scroll-behavior: auto;
   }
