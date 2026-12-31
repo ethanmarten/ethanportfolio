@@ -338,9 +338,9 @@ body {
   width: min(620px, calc(100% - 2 * var(--gutter)));
   background: rgb(10 18 32 / 0.86);
 }
-/* --u is the size of one logo unit; E and M are 32 units tall */
+/* --u is the size of one logo unit; E and M are 111 units tall */
 .brand-line {
-  --u: 0.68px;
+  --u: 0.163px;
   display: inline-flex;
   align-items: baseline;
   line-height: 1.2;
@@ -348,9 +348,8 @@ body {
 }
 .logo-letter {
   flex: none;
-  height: calc(var(--u) * 32);
-  /* The M runs five units below the line */
-  transform: translateY(calc(var(--u) * 5));
+  max-width: none;
+  height: calc(var(--u) * 111);
   transition:
     width 0.7s var(--ease),
     height 0.7s var(--ease),
@@ -358,11 +357,11 @@ body {
     transform 0.7s var(--ease);
 }
 .logo-e {
-  width: calc(var(--u) * 24);
+  width: calc(var(--u) * 107);
 }
 .logo-m {
-  width: calc(var(--u) * 28);
-  margin-left: 0.28em;
+  width: calc(var(--u) * 153);
+  margin-left: 0.17em;
 }
 .fold {
   display: inline-grid;
@@ -381,14 +380,14 @@ body {
   padding-left: 0.24em;
 }
 .is-compact .brand-line {
-  --u: 0.98px;
+  --u: 0.27px;
 }
 .is-compact .logo-letter {
-  transform: translateY(1px);
+  transform: translateY(3px);
 }
-/* In the logo the M starts two units inside the E */
+/* In the logo the M starts under the end of the E */
 .is-compact .logo-m {
-  margin-left: calc(var(--u) * -2);
+  margin-left: calc(var(--u) * -16);
 }
 .is-compact .fold {
   grid-template-columns: minmax(0, 0fr);
@@ -427,10 +426,10 @@ body {
   z-index: 100;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 50%, #2f6bff, #0a2a86);
+  background: radial-gradient(circle at 50% 50%, #0d2a66, #050b1a 70%);
   animation: wipe-in 0.6s cubic-bezier(0.6, 0, 0.2, 1) both;
 }
-.studio-wipe svg {
+.studio-wipe img {
   width: clamp(120px, 14vw, 200px);
   animation: wipe-mark 0.5s 0.12s var(--ease) both;
 }
@@ -1168,7 +1167,7 @@ body {
     padding-left: 22px;
   }
   .head-bar.is-compact {
-    width: 148px;
+    width: 164px;
   }
   .head-nav {
     display: none;
