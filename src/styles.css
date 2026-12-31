@@ -330,12 +330,9 @@ body {
   border-radius: 99px;
   background: rgb(10 18 32 / 0.72);
   backdrop-filter: blur(22px) saturate(1.3);
-  transition:
-    width 0.8s var(--ease),
-    background-color 0.4s;
+  transition: background-color 0.4s;
 }
 .head-bar.is-compact {
-  width: min(620px, calc(100% - 2 * var(--gutter)));
   background: rgb(10 18 32 / 0.86);
 }
 /* --u is the size of one logo unit; E and M are 111 units tall */
@@ -1165,9 +1162,6 @@ body {
     margin-top: 12px;
     height: 62px;
     padding-left: 22px;
-  }
-  .head-bar.is-compact {
-    width: 164px;
   }
   .head-nav {
     display: none;
