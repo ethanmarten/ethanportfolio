@@ -1,11 +1,19 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { SECTIONS, STUDIO } from "./data";
+import { BrandName } from "./Brand";
+import { SECTIONS } from "./data";
 
 export function Header() {
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -45,9 +53,14 @@ export function Header() {
 
   return (
     <header className="site-head">
-      <div className="head-bar">
-        <a className="head-name" href="#top" onClick={() => setOpen(false)}>
-          Ehab Alhayek
+      <div className={compact && !open ? "head-bar is-compact" : "head-bar"}>
+        <a
+          className="head-name"
+          href="#top"
+          aria-label="Ehab M Alhayek, back to top"
+          onClick={() => setOpen(false)}
+        >
+          <BrandName />
         </a>
         <nav className="head-nav" aria-label="Main navigation">
           {SECTIONS.map(({ id, label }) => (
@@ -63,26 +76,21 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <div className="head-end">
-          <a className="head-studio" href={STUDIO}>
-            EM Studios <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <button
-            id="menu-button"
-            type="button"
-            className="head-menu"
-            aria-label="Menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(!open)}
-          >
-            <i />
-            <i />
-          </button>
-        </div>
+        <button
+          id="menu-button"
+          type="button"
+          className="head-menu"
+          aria-label="Menu"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen(!open)}
+        >
+          <i />
+          <i />
+        </button>
       </div>
       <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" hidden={!open}>
-        {[...SECTIONS, { id: "contact", label: "Contact" }].map(({ id, label }, i) => (
+        {SECTIONS.map(({ id, label }, i) => (
           <a
             key={id}
             href={`#${id}`}

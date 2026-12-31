@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import Magnet from "@/components/bits/Magnet";
 import RotatingText from "@/components/bits/RotatingText";
 import cutout from "@/assets/ehab-cutout.webp";
+import { StudioLink } from "./Brand";
 import { CV } from "./data";
 
 const LightRays = lazy(() => import("@/components/bits/LightRays"));
@@ -88,7 +89,9 @@ export function Hero() {
             mainClassName="hero-rotate"
           />
         </div>
-        <p className="hero-note">AI and web developer in Gaza, Palestine. Founder of EM Studios.</p>
+        <p className="hero-note">
+          AI and web developer in Gaza, Palestine. Founder of <StudioLink />.
+        </p>
         <div className="hero-actions">
           <Magnet padding={50} maxOffset={12}>
             <a className="btn btn-main" href="#projects">

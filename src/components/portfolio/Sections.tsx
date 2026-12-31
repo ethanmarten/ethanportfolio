@@ -1,15 +1,23 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
-import { ArrowUpRight, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import CountUp from "@/components/bits/CountUp";
 import FlowingMenu from "@/components/bits/FlowingMenu";
 import ProfileCard from "@/components/bits/ProfileCard";
 import ScrollVelocity from "@/components/bits/ScrollVelocity";
 import card from "@/assets/ehab-card.webp";
 import face from "@/assets/ehab-face.webp";
+import { StudioLink } from "./Brand";
 import { LinesTitle, Rise } from "./Rise";
 import { ScrollText } from "./ScrollText";
-import { CV, EMAIL, GITHUB, LINKEDIN, SKILLS, STUDIO, TELEGRAM, TIMELINE, WHATSAPP } from "./data";
+import { CV, EMAIL, GITHUB, LINKEDIN, SKILLS, TELEGRAM, TIMELINE, WHATSAPP } from "./data";
+
+// Kept outside the component, because the card only redraws when its props change
+const FOUNDER = (
+  <>
+    Founder of <StudioLink />
+  </>
+);
 
 export function About() {
   return (
@@ -51,7 +59,7 @@ export function About() {
             avatarUrl={card}
             miniAvatarUrl={face}
             name="Ehab Alhayek"
-            title="Founder of EM Studios"
+            title={FOUNDER}
             handle="ethanmarten"
             status="Open to projects"
             statusColor="#5ee08a"
@@ -94,7 +102,7 @@ export function Experience() {
               <Rise>
                 <p className="time-when">{item.period}</p>
                 <h3>{item.title}</h3>
-                <p className="time-org">{item.org}</p>
+                <p className="time-org">{item.studio ? <StudioLink /> : item.org}</p>
                 <p className="time-text">{item.text}</p>
               </Rise>
             </li>
@@ -184,9 +192,9 @@ export function Footer() {
   return (
     <footer className="shell foot">
       <span>© {new Date().getFullYear()} Ehab Alhayek</span>
-      <a href={STUDIO}>
-        EM Studios <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
+      <span>
+        Founder of <StudioLink />
+      </span>
     </footer>
   );
 }

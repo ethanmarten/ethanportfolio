@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useEffect, useRef, type CSSProperties } from 'react';
+import { memo, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Mail } from 'lucide-react';
 
 type Palette = 'dark' | 'light';
@@ -10,7 +10,7 @@ interface ProfileCardProps {
   iconUrl?: string;
   miniAvatarUrl?: string;
   name?: string;
-  title?: string;
+  title?: ReactNode;
   handle?: string;
   status?: string;
   statusColor?: string;

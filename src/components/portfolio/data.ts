@@ -15,6 +15,7 @@ export const SECTIONS = [
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
 ];
 
 export const SITES = [
@@ -149,7 +150,7 @@ export const TIMELINE = [
   {
     period: "Now",
     title: "Founder",
-    org: "EM Studios",
+    studio: true,
     text: "Web development, website management and AI automation for companies and stores.",
   },
 ];
