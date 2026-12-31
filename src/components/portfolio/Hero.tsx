@@ -34,7 +34,7 @@ export function Hero() {
   useEffect(() => setReady(true), []);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const nameY = useTransform(scrollYProgress, [0, 1], ["0%", still ? "0%" : "34%"]);
+  const nameY = useTransform(scrollYProgress, [0, 1], ["0%", still ? "0%" : "12%"]);
   const figureY = useTransform(scrollYProgress, [0, 1], ["0%", still ? "0%" : "10%"]);
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, still ? 1 : 0]);
 
